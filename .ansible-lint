@@ -3,4 +3,4 @@ skip_list:
 
 exclude_paths:
   - .github
-  - molecule/
+  - molecule/*/inventory.yml

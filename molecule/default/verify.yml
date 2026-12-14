@@ -47,12 +47,12 @@
         expected_key: "{{ expected_keys | selectattr('restrictions', 'equalto', item.split()[0]) | first }}"
 
     - name: Read root password hash from /etc/shadow
-      slurp:
+      ansible.builtin.slurp:
         src: /etc/shadow
       register: shadow_file
 
     - name: Extract root password hash without regex
-      set_fact:
+      ansible.builtin.set_fact:
         root_hash: >-
           {{
             (
@@ -65,12 +65,12 @@
           }}
 
     - name: Fail if root hash could not be extracted
-      fail:
+      ansible.builtin.fail:
         msg: "Failed to extract the root password hash from /etc/shadow. Ensure the file contains a valid root user entry."
       when: root_hash is none
 
     - name: Assert that the root password hash matches the supplied hash
-      assert:
+      ansible.builtin.assert:
         that:
           - root_hash == root_pass_hash
         fail_msg: "The root password hash does NOT match the supplied hash!"
