@@ -10,7 +10,7 @@
       delegate_to: localhost
 
   roles:
-    - name: metno.root_keys
+    - role: metno.root_keys
 
   tasks:
     - name: Add SSH key
@@ -18,4 +18,4 @@
         user: root
         key: "{{ libvirt_provision_root_ssh_key }}"
         state: present
-        manage_dir: yes
+        manage_dir: true
